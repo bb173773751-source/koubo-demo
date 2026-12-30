@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#f7f7f2" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23007862' rx='11'/%3E%3Cpath d='M14 9L31 20L14 31Z' fill='white'/%3E%3C/svg%3E" />
+    <title>不想出镜？让照片开口 · AI 爆款视频工厂</title>
+<meta name="description" content="看 36 秒 AI 口播短片，对比定妆照，再听同一个音色讲两段不同的故事。无需登录。">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="不想出镜？让照片开口。">
+<meta property="og:description" content="看一段 36 秒样片，听听同一个音色换了台词，还像不像。">
+<meta property="og:image" content="https://bb173773751-source.github.io/koubo-demo/poster.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="./poster.jpg" fetchpriority="high">
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #142f2b;
+        --soft: #536661;
+        --teal: #007862;
+        --line: #d3dfd8;
+        --mint: #c6f6dd;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          15px/1.6 "Microsoft YaHei UI",
+          "PingFang SC",
+          "Noto Sans SC",
+          sans-serif;
+        background: #f7f7f2;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        border: none;
+        background: none;
+        cursor: pointer;
+        padding: 0;
+        transition:
+          color 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      button:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #ed804f;
+        outline-offset: 4px;
+      }
+      button:hover {
+        color: var(--teal);
+      }
+      button:disabled {
+        cursor: wait;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      svg {
+        display: block;
+        flex: none;
+      }
+      header,
+      footer,
+      .row,
+      .brand,
+      .see,
+      .right,
+      .badge,
+      .tag,
+      header nav,
+      .sound,
+      .round,
+      .caption,
+      .switch {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .row {
+        justify-content: space-between;
+      }
+      header,
+      footer,
+      main {
+        margin: auto;
+        width: min(1160px, 88%);
+      }
+      header {
+        height: 94px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0.25px;
+        font-size: 19px;
+      }
+      nav {
+        gap: 29px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .badge {
+        gap: 8px;
+        border: 1px solid #cadbd0;
+        border-radius: 40px;
+        background: #eff5ec;
+        color: #236250;
+        padding: 6px 15px;
+        font-size: 13px;
+      }
+      .badge:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        background: #0c906b;
+        border-radius: 50%;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1.08fr 1fr;
+        align-items: center;
+        gap: 4%;
+        padding: 42px 3.6% 46px;
+        min-height: calc(100svh - 172px);
+      }
+      .copy {
+        min-width: 0;
+      }
+      .tag {
+        color: var(--teal);
+        font:
+          bold 13px/1.4 Arial,
+          "Microsoft YaHei UI",
+          sans-serif;
+        letter-spacing: 2px;
+        gap: 11px;
+      }
+      .tag:before {
+        content: "";
+        width: 26px;
+        height: 2px;
+        background: currentColor;
+      }
+      h1 {
+        font-size: clamp(48px, min(5.45vw, 8.6vh), 80px);
+        line-height: 1.16;
+        letter-spacing: -0.055em;
+        margin: 20px 0 18px;
+        font-weight: 900;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--teal);
+        position: relative;
+        white-space: nowrap;
+      }
+      h1 svg {
+        position: absolute;
+        bottom: -0.08em;
+        right: 2%;
+        width: 44%;
+        height: 0.14em;
+      }
+      .intro {
+        line-height: 1.85;
+        color: var(--soft);
+        font-size: clamp(15px, 1.32vw, 18px);
+      }
+      .see {
+        gap: 11px;
+        padding: 16px 23px;
+        background: var(--ink);
+        color: white;
+        border-radius: 100px;
+        margin: 25px 0 0;
+        font-size: 16px;
+        font-weight: 650;
+      }
+      .see:hover {
+        background: #075f50;
+        color: #fff;
+      }
+      .see span {
+        font:
+          normal 13px/1.4 Consolas,
+          monospace;
+        color: var(--mint);
+        margin-left: 6px;
+        padding-left: 15px;
+        border-left: 1px solid #ffffff41;
+      }
+      .audios {
+        margin-top: 41px;
+        max-width: 425px;
+      }
+      .row {
+        margin-bottom: 11px;
+        gap: 8px;
+      }
+      .row b {
+        font-size: 17px;
+      }
+      .row small {
+        font-size: 12px;
+        color: var(--soft);
+      }
+      .sound {
+        position: relative;
+        gap: 13px;
+        width: 100%;
+        background: #fff;
+        border: 1px solid #e0e7df;
+        padding: 12px 15px;
+        border-radius: 15px;
+        text-align: left;
+        margin-top: 9px;
+      }
+      .sound:hover,
+      .sound[aria-pressed="true"] {
+        border-color: #78b7a7;
+        background: #fafffc;
+      }
+      .round {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e2f4ea;
+        justify-content: center;
+        color: var(--teal);
+        flex: none;
+      }
+      .round:before {
+        content: "";
+        border: solid transparent;
+        border-width: 6px 0 6px 9px;
+        border-left-color: currentColor;
+        margin-left: 2px;
+      }
+      .sound[aria-pressed="true"] .round {
+        background: var(--teal);
+        color: white;
+      }
+      .sound[aria-pressed="true"] .round:before {
+        border-width: 0 3px;
+        height: 12px;
+        width: 4px;
+        border-color: currentColor;
+        margin: 0;
+      }
+      .speech {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+      .speech small {
+        display: block;
+        color: #60766e;
+        font-size: 12px;
+        font-weight: 400;
+      }
+      .wave {
+        display: flex;
+        align-items: center;
+        height: 30px;
+        gap: 2px;
+        flex: none;
+      }
+      .wave i {
+        display: block;
+        width: 3px;
+        border-radius: 6px;
+        background: #b7cec4;
+      }
+      .wave i.on {
+        background: var(--teal);
+      }
+      time {
+        font:
+          12px/1.2 Consolas,
+          monospace;
+        color: var(--soft);
+      }
+      .right {
+        position: relative;
+        justify-content: center;
+      }
+      .stage {
+        position: relative;
+        width: min(100%, max(304px, min(42.5vh, 384px)));
+        aspect-ratio: 9/16;
+        isolation: isolate;
+        background: #0b211c;
+        border-radius: 33px;
+        box-shadow:
+          0 20px 45px #1d3d3320,
+          0 3px 6px #12362815;
+        overflow: hidden;
+      }
+      .stage img,
+      .stage video,
+      .veil {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .stage img {
+        display: none;
+      }
+      .stage.photo img {
+        display: block;
+      }
+      .stage.photo video {
+        visibility: hidden;
+      }
+      .veil {
+        background: linear-gradient(
+          to bottom,
+          #061f1847 0%,
+          transparent 21%,
+          transparent 54%,
+          #071e1bca 100%
+        );
+        pointer-events: none;
+      }
+      .switch {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #0d2324a3;
+        padding: 4px;
+        border-radius: 50px;
+        backdrop-filter: blur(14px);
+        gap: 2px;
+      }
+      .switch button {
+        padding: 7px 17px;
+        border-radius: 24px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .switch button[aria-pressed="true"] {
+        color: var(--ink);
+        background: #fff;
+      }
+      .caption {
+        position: absolute;
+        bottom: 31px;
+        left: 8%;
+        right: 8%;
+        color: white;
+        text-align: left;
+        gap: 15px;
+        justify-content: space-between;
+      }
+      .caption:hover {
+        color: white;
+      }
+      .caption strong {
+        font-size: 26px;
+        display: block;
+        line-height: 1.5;
+        margin-bottom: 4px;
+      }
+      .caption small {
+        font-size: 13px;
+        color: #f1f7f4;
+      }
+      .caption .round {
+        width: 54px;
+        height: 54px;
+        background: var(--mint);
+        color: var(--ink);
+      }
+      .caption .round:before {
+        border-width: 8px 0 8px 13px;
+      }
+      .caption:hover .round {
+        background: white;
+      }
+      .playing .caption,
+      .playing .switch,
+      .playing .veil {
+        display: none;
+      }
+      .stage:not(.playing) {
+        cursor: pointer;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        line-height: 1.75;
+        padding: 20px 0 23px;
+        gap: 9px;
+        color: var(--soft);
+      }
+      footer span:last-child {
+        font:
+          12px/1.6 Consolas,
+          monospace;
+        letter-spacing: 1.4px;
+      }
+      dialog {
+        width: min(425px, 90%);
+        border: none;
+        border-radius: 22px;
+        color: inherit;
+        padding: 30px;
+      }
+      dialog::backdrop {
+        background: #071a17a3;
+      }
+      dialog h2 {
+        font-size: 23px;
+      }
+      dialog p {
+        margin-top: 16px;
+        color: var(--soft);
+        line-height: 1.85;
+      }
+      dialog .see {
+        justify-content: center;
+        width: 100%;
+        padding: 12px;
+      }
+      #error {
+        font-size: 14px;
+        color: #913e2b;
+        margin-top: 10px;
+      }
+      @media (min-width: 801px) and (max-height: 800px) {
+        header {
+          height: 72px;
+        }
+        main {
+          padding-top: 26px;
+          padding-bottom: 28px;
+          min-height: calc(100svh - 130px);
+        }
+        h1 {
+          margin: 14px 0;
+        }
+        .audios {
+          margin-top: 25px;
+        }
+        .sound {
+          padding: 9px 12px;
+        }
+        .see {
+          padding: 13px 21px;
+          margin-top: 19px;
+        }
+        footer {
+          padding: 15px 0;
+        }
+        .stage {
+          width: min(100%, max(288px, 41vh));
+        }
+      }
+      @media (max-width: 990px) {
+        .wave i:nth-child(odd) {
+          display: none;
+        }
+        main {
+          padding-inline: 0;
+        }
+      }
+      @media (max-width: 800px) {
+        header,
+        footer,
+        main {
+          width: min(89%, 510px);
+        }
+        header {
+          height: 70px;
+        }
+        .badge {
+          padding: 4px 10px;
+          font-size: 12px;
+        }
+        .brand {
+          gap: 8px;
+          font-size: 16px;
+        }
+        .brand svg {
+          width: 32px;
+        }
+        nav {
+          gap: 13px;
+          font-size: 13px;
+        }
+        main {
+          grid-template-columns: 100%;
+          gap: 0;
+          padding: 25px 0 26px;
+          min-height: auto;
+        }
+        .copy {
+          display: contents;
+        }
+        .hero {
+          grid-row: 1;
+        }
+        .right {
+          grid-row: 2;
+          margin-top: 19px;
+        }
+        .tag {
+          display: none;
+        }
+        h1 {
+          font-size: clamp(28px, 7.65vw, 41px);
+          margin: 0 0 11px;
+          line-height: 1.25;
+          letter-spacing: -0.05em;
+        }
+        h1 br {
+          display: none;
+        }
+        .intro {
+          font-size: 14px;
+          line-height: 1.65;
+        }
+        .intro br {
+          display: none;
+        }
+        .hero .see {
+          display: none;
+        }
+        .stage {
+          width: clamp(244px, 32svh, 320px);
+          max-width: 100%;
+          border-radius: 24px;
+        }
+        .caption strong {
+          font-size: 22px;
+        }
+        .caption .round {
+          width: 43px;
+          height: 43px;
+        }
+        .caption {
+          bottom: 20px;
+        }
+        .caption small {
+          font-size: 12px;
+        }
+        .switch {
+          top: 14px;
+        }
+        .switch button {
+          font-size: 12px;
+          padding: 6px 13px;
+        }
+        .audios {
+          grid-row: 3;
+          max-width: none;
+          margin-top: 27px;
+        }
+        .row b {
+          font-size: 16px;
+        }
+        .sound {
+          padding: 10px 12px;
+          gap: 10px;
+        }
+        .speech {
+          font-size: 14px;
+        }
+        footer {
+          display: block;
+          padding: 15px 0 25px;
+        }
+        footer span:last-child {
+          display: none;
+        }
+      }
+      @media (max-width: 415px) {
+        .badge {
+          display: none;
+        }
+        .intro {
+          max-width: 330px;
+        }
+        .sound .wave i:nth-child(n + 17) {
+          display: none;
+        }
+      }
+      @media (max-width: 352px) {
+        .wave {
+          display: none;
+        }
+        .speech {
+          font-size: 13px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+      }
+    .badge{display:flex;min-height:38px;font-size:14px;border-radius:22px;padding:6px 14px}
+.badge::before{display:none} nav{gap:18px} .brand {white-space:nowrap}
+#tip{position:fixed;z-index:4;bottom:38px;left:50%;transform:translateX(-50%);font-size:15px;background:#12382f;color:white;white-space:nowrap;border-radius:26px;padding:12px 20px;box-shadow:0 3px 14px #0002}
+#tip:empty{display:none}button{touch-action:manipulation}.switch button{min-height:35px;font-size:14px}
+.loading .veil{display:block;background:#001f161e}.loading:after{position:absolute;content:"正在加载…";background:#0c201ecf;color:#fff;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:22px;padding:9px 16px;pointer-events:none;font-size:14px}
+@media(max-width:800px){.intro{font-size:16px;max-width:none}nav{gap:12px;font-size:14px}.badge{padding:5px 11px}.brand{font-size:15px;gap:7px}.stage{width:clamp(230px,30svh,314px)}.audios{margin-top:22px} main{padding-top:19px} .intro br{display:inline}}
+@media(max-width:380px){.brand{font-size:14px;gap:5px}.brand svg{width:26px}.badge,nav{font-size:13px}nav{gap:8px}.badge{padding-inline:9px}.intro{font-size:15px}}
+@media(max-width:346px){.brand svg{width:23px}.brand{font-size:13px}nav{gap:5px}.badge{padding-inline:6px}.intro br{display:none}}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true">
+          <rect width="42" height="42" rx="12" fill="#007862" />
+          <path
+            d="M9 16v10m6-16v22m6-18v14"
+            fill="none"
+            stroke="#c6f6dd"
+            stroke-linecap="round"
+            stroke-width="3.6"
+          />
+          <path d="M26 13.5 36 21l-10 7.5z" fill="#fff" /></svg
+        >AI 爆款视频工厂
+      </div>
+      <nav><button id="about">制作说明</button><button id="copy" type="button" class="badge">复制链接</button></nav>
+    </header>
+    <main>
+      <section class="copy">
+        <div class="hero">
+          <div class="tag">AI 口播工作室</div>
+          <h1>
+            不想出镜？<br /><em
+              >让照片开口。<svg aria-hidden="true" viewBox="0 0 138 12" preserveAspectRatio="none">
+                <path d="M2 9Q61 -2 136 7Q64 4 4 12Z" fill="#e79160" /></svg
+            ></em>
+          </h1>
+          <p class="intro">一张照片，一小段录音。<br />换了台词，依然可以用自己的声音讲故事。</p>
+          <button class="see" id="watch">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 2 18 10 4 18Z" fill="#c6f6dd" /></svg
+            ><b>播放样片</b><span>00:36</span>
+          </button>
+        </div>
+        <section class="audios" aria-label="试听">
+          <div class="row"><b>同一个音色，换两句台词</b><small>AI 合成试听</small></div>
+          <button class="sound" aria-pressed="false">
+            <span class="round"></span><span class="speech">你猜怎么着？<small>日常聊天 · 下雨了</small></span
+            ><span class="wave" aria-hidden="true"></span><time>0:06</time>
+          </button>
+          <button class="sound" aria-pressed="false">
+            <span class="round"></span
+            ><span class="speech">走了，就算逃避吗？<small>情感口播 · 转身就走</small></span
+            ><span class="wave" aria-hidden="true"></span><time>0:06</time>
+          </button>
+          <audio preload="none" src="rain.mp3"></audio><audio preload="none" src="leave.mp3"></audio>
+          <p role="status" id="error"></p>
+        </section>
+      </section>
+      <div class="right">
+        <div class="stage">
+          <video
+            playsinline webkit-playsinline x5-playsinline
+            preload="none"
+            poster="poster.jpg"
+            aria-label="趁热吃，36 秒 AI 合成样片，自带中文字幕"
+            src="film.mp4"
+          ></video>
+          <img src="look.jpg" alt="街边人物的 AI 定妆照" />
+          <div class="veil"></div>
+          <div class="switch" role="group" aria-label="切换人物定妆照与短片">
+            <button aria-pressed="false">定妆照</button><button aria-pressed="true">成片</button>
+          </div>
+          <button class="caption" aria-label="播放趁热吃">
+            <span><strong>趁热吃</strong><small>AI 合成样片　/　36 秒</small></span
+            ><span class="round"></span>
+          </button>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span>样片由 Muse 生成画面，结合本机配音与人工剪辑完成。此页播放预制内容。<br><a class="backup" href="./film.mp4">单独播放 36 秒视频</a></span
+      ><span>720 × 1280　 /　 24 FPS</span>
+    </footer>
+    <dialog aria-labelledby="dialog-title">
+      <h2 id="dialog-title">这条短片是怎么做的？</h2>
+      <p>人物参考照用于设计造型，街景、走动和店内镜头由 Muse 分段生成。人物和声音均为 AI 合成。</p>
+      <p>
+        用一段授权录音合成新台词，再调整语气、音量和字幕，人工挑选镜头并剪辑。《转身就走》和《下雨了》提供的是配音片段。
+      </p>
+      <p>这里是内测展示页，只提供样片与试听。无需登录，暂未开放上传和制作功能。</p>
+      <form method="dialog"><button class="see">继续体验</button></form>
+    </dialog>
+    <p id="tip" role="status" aria-live="polite"></p>
+    <script>
+      const q = (s) => document.querySelector(s),
+        all = (s) => [...document.querySelectorAll(s)]
+      const dialog = q("dialog"),
+        stage = q(".stage"),
+        film = q("video"),
+        watch = q("#watch"),
+        switches = all(".switch button"),
+        voices = all("audio"),
+        sounds = all(".sound")
+      let timer
+      function notice(message){clearTimeout(timer);q("#tip").textContent=message;timer=setTimeout(()=>q("#tip").textContent="",2300)}
+      q("#copy").onclick=async()=>{
+        const url=new URL("./",location.href).href
+        try{await navigator.clipboard.writeText(url);notice("链接已复制，可以发给朋友了")}catch{window.prompt("长按复制展示页链接",url)}
+      }
+      film.addEventListener("waiting",()=>stage.classList.toggle("loading",!film.paused))
+      for (const ev of ["playing","pause","ended","error"])film.addEventListener(ev,()=>stage.classList.remove("loading"))
+      function stopOthers(keep) {
+        for (const el of [film, ...voices]) if (el !== keep) el.pause()
+      }
+      function fail(e) {
+        if (e.name !== "AbortError") notice("加载失败，请换用系统浏览器打开")
+        if(e.name !== "AbortError")
+          q("#error").textContent = "播放失败，请检查网络或换用系统浏览器打开。"
+      }
+      function play(el) {
+        q("#error").textContent = ""
+        stopOthers(el)
+        el.play().catch(fail)
+      }
+      function view(photo) {
+        film.pause()
+        stage.classList.toggle("photo", photo)
+        switches.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === Number(!photo))))
+        q(".caption strong").textContent = photo ? "人物定妆照" : "趁热吃"
+        q(".caption small").textContent = photo ? "点击播放成片" : "AI 合成样片　/　36 秒"
+      }
+      film.addEventListener("error",()=>{stage.classList.remove("loading");notice("可点页底的「单独播放」试试")})
+      function start() {
+        if (!film.paused) {
+          film.pause()
+          return
+        }
+        view(false)
+        if (film.ended) film.currentTime = 0
+        play(film)
+      }
+      function status() {
+        const on = !film.paused
+        stage.classList.toggle("playing", on)
+        film.controls = on
+        watch.querySelector("b").textContent = on
+          ? "暂停样片"
+          : film.ended
+            ? "重播样片"
+            : film.currentTime > 0
+              ? "继续播放"
+              : "播放样片"
+      }
+      switches.forEach((b, i) => (b.onclick = () => view(!i)))
+      stage.onclick = (e) => {
+        if (e.target === film && film.controls) return
+        if (!e.target.closest(".switch") && !stage.classList.contains("playing")) start()
+      }
+      watch.onclick = start
+      for (const ev of ["play", "pause", "ended"]) film.addEventListener(ev, status)
+      q("#about").onclick = () => {
+        stopOthers()
+        dialog.showModal()
+      }
+      dialog.onclick = (e) => {
+        if (
+          e.target === dialog &&
+          (e.clientX < dialog.getBoundingClientRect().left ||
+            e.clientX > dialog.getBoundingClientRect().right ||
+            e.clientY < dialog.getBoundingClientRect().top ||
+            e.clientY > dialog.getBoundingClientRect().bottom)
+        )
+          dialog.close()
+      }
+      voices.forEach((el, i) => {
+        const b = sounds[i],
+          wave = b.querySelector(".wave")
+        const peaks = [
+          [7, 14, 10, 19, 26, 16, 10, 14, 7, 13, 23, 18, 21, 13, 8, 19, 24, 10, 16, 6],
+          [8, 17, 12, 23, 18, 14, 6, 16, 9, 21, 24, 13, 10, 19, 16, 26, 14, 9, 14, 6],
+        ]
+        peaks[i].forEach((v) => {
+          const bar = document.createElement("i")
+          bar.style.height = v + "px"
+          wave.append(bar)
+        })
+        function update() {
+          b.setAttribute("aria-pressed", String(!el.paused))
+          const elapsed = el.ended ? 0 : el.currentTime
+          const length = Number.isFinite(el.duration) ? el.duration : 6
+          Array.from(wave.children).forEach((bar, n) =>
+            bar.classList.toggle("on", n < (elapsed / length) * 20),
+          )
+          b.querySelector("time").textContent = "0:0" + Math.ceil(Math.min(6,Math.max(0,length - elapsed)))
+        }
+        for (const ev of ["play", "pause", "timeupdate", "ended"]) el.addEventListener(ev, update)
+        b.onclick = () => {
+          if (el.paused) play(el)
+          else el.pause()
+        }
+      })
+    </script>
+  </body>
+</html>
