@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.lhr.life; form-action https://*.lhr.life; base-uri 'none'">
+<title>AI 爆款视频工厂 · 网页工作台</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8f6;color:#183e37;display:grid;place-items:center;min-height:100svh;padding:22px;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(450px,100%);border-radius:25px;background:white;border:1px solid #dee9e3;overflow:hidden;box-shadow:0 18px 70px #114a3d0d}
+.art{height:190px;background:url(./scene.svg) center/contain no-repeat,linear-gradient(125deg,#dbf8e6,#a5ddd2)}
+.detail{padding:26px 28px 30px}small{color:#117764;font-weight:660;letter-spacing:1px}h1{font-size:25px;margin:8px 0}p{font-size:15px;margin:0 0 18px;color:#516961}
+a{color:#006b5e;font-weight:600;text-underline-offset:4px;font-size:14px}button{background:#006c5b;color:white;font:inherit;font-weight:600;border:0;border-radius:11px;padding:12px;width:100%;cursor:pointer;margin-bottom:18px}
+.bar{height:4px;background:#eff6f4;border-radius:3px;overflow:hidden;margin-bottom:24px}.bar:after{content:"";width:45%;height:100%;background:#1c9f83;animation:waiting 1.4s ease-in-out alternate infinite;display:block}
+@keyframes waiting{to{transform:translateX(125%)}}footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+</style></head>
+<body><main><div class="art"></div><div class="detail"><small>AI 爆款视频工厂　/　网页版</small>
+<h1 id="title">正在连接工作台</h1><p id="hint" role="status">验证邀请后自动进入，手机和电脑都能用。</p>
+<div id="line" class="bar"></div><button hidden id="again">重新连接</button>
+<footer><a href="download.html#guide">使用教程</a><a href="./">先看演示 ↗</a></footer>
+<noscript>请使用支持 JavaScript 的浏览器打开邀请链接。</noscript></div></main>
+<script>
+const titleEl=document.getElementById('title'),note=document.getElementById('hint'),line=document.getElementById('line'),again=document.getElementById('again')
+const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
+const unhex=s=>Uint8Array.from(s.match(/../g),v=>parseInt(v,16))
+function message(title,text,retry=true){titleEl.textContent=title;note.textContent=text;line.hidden=true;again.hidden=!retry}
+async function read(url){
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000)
+  try{
+    const r=await fetch(url,{credentials:'omit',cache:'no-store',redirect:'error',signal:ctl.signal})
+    if(!r.ok)throw Error('unavailable')
+    return await r.json()
+  }finally{clearTimeout(timer)}
+}
+async function connect(){
+ const code=location.hash.slice(1)
+ if(!/^[a-f0-9]{48}$/.test(code))return message('需要完整的邀请链接','请向邀请人索取网页版链接，包括 # 后面的内容。你也可以先浏览公开演示。',false)
+ if(!window.crypto?.subtle)return message('请换用系统浏览器','请复制完整链接，用 Safari、Edge 或 Chrome 打开。',false)
+ try{
+   const route=await read('./active.json?t='+Date.now())
+   if(!/^[a-z0-9-]{8,60}\.(?:app\.)?lhr\.life$/.test(route.host))throw Error('offline')
+   const endpoint='https://'+route.host
+   const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),{name:'HMAC',hash:'SHA-256'},false,['sign','verify'])
+   const n=hex(crypto.getRandomValues(new Uint8Array(16)))
+   const {ticket,proof}=await read(endpoint+'/proof?n='+n)
+   if(!/^\d{13}-[a-f0-9]{32}$/.test(ticket)||!ticket.endsWith('-'+n)||!/^[a-f0-9]{64}$/.test(proof))throw Error('invalid')
+   const text=label=>new TextEncoder().encode(label+':'+endpoint+':'+ticket)
+   if(!await crypto.subtle.verify('HMAC',key,unhex(proof),text('host')))return message('邀请链接已更新','请联系邀请人获取新链接。',false)
+   const form=document.createElement('form');form.action=endpoint+'/admit';form.method='POST'
+   for(const [name,value] of Object.entries({ticket,proof:hex(await crypto.subtle.sign('HMAC',key,text('join')))})){
+     const field=document.createElement('input');field.type='hidden';field.name=name;field.value=value;form.appendChild(field)
+   }
+   document.body.appendChild(form);note.textContent='连接成功，正在进入…';form.submit()
+ }catch{message('暂时连不上工作台','电脑可能休眠或正在重连。请稍后重试，也可以把完整邀请链接复制到系统浏览器打开。')}
+}
+again.onclick=()=>location.reload()
+connect()
+</script></body></html>
+
