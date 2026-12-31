@@ -44,7 +44,7 @@ dialog::backdrop{background:#071b18c9;backdrop-filter:blur(7px)}
 <section class="heading"><div><small>作品展映　/　VOL. 02</small><h1>短视频案例库</h1><p>同一位主角，四个场景。看看她怎么把一件事讲清楚。</p></div>
 <div class="filters" aria-label="筛选案例"><button aria-pressed="true">全部</button><button aria-pressed="false">穿搭收纳</button><button aria-pressed="false">旅拍</button><button aria-pressed="false">餐饮</button></div>
 </section>
-<a class="start" href="shop.html">用自己店的素材试一遍 →</a><section class="grid" aria-label="短片列表"></section>
+<a class="start" href="./#quick">用自己的选题写稿 →</a><section class="grid" aria-label="短片列表"></section>
 <footer>本页播放带水印的低清预览。人物与声音为 AI 合成，画面由 Muse 生成，结合人工剪辑与配音。</footer>
 </main>
 <dialog aria-labelledby="title">
@@ -57,7 +57,7 @@ dialog::backdrop{background:#071b18c9;backdrop-filter:blur(7px)}
 </div>
 <div class="detail"><small id="category"></small><h2 id="title"></h2>
 <b>看点</b><p id="story"></p><b>门店怎么拍</b><p id="method"></p>
-<a id="adapt" class="start" href="shop.html">用这个行业做门店提案 →</a><div class="pager"><button id="prev">上一条</button><span id="position"></span><button id="next">下一条</button></div></div>
+<a id="reuse" class="start" href="./#quick">用这个结构写稿 →</a> <a id="adapt" style="color:#066653;text-decoration:none;padding:8px;display:inline-block" href="shop.html">门店提案</a><div class="pager"><button id="prev">上一条</button><span id="position"></span><button id="next">下一条</button></div></div>
 </div>
 </dialog>
 <script>
@@ -108,6 +108,7 @@ async function openCase(index){
  $('#story').textContent=x.story
  $('#method').textContent=x.method
  if($('#adapt'))$('#adapt').href='./shop.html?type='+x.shop
+ $('#reuse').href='./?structure='+x.k+'#quick'
  busy=true;statusLabel.textContent='加载中…';$('#toggle').textContent='播放'
  video.poster=x.poster;video.setAttribute('aria-label',x.title)
  update()

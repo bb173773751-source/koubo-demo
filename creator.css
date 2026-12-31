@@ -1,0 +1,354 @@
+.craft {
+  --ink: #163c35;
+  --deep: #066b59;
+  --light: #e1f3ea;
+  --edge: #d6e5df;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.craft .cr-line,
+.craft .cr-inline,
+.craft .cr-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.craft .cr-line {
+  justify-content: space-between;
+}
+.craft h2 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 700;
+}
+.craft .cr-title {
+  font-weight: 600;
+}
+.craft .cr-title input {
+  flex: 1;
+  min-width: 135px;
+}
+.craft button,
+.craft input,
+.craft textarea,
+.craft select {
+  max-width: 100%;
+  font-family: inherit;
+  min-width: 0;
+  line-height: 1.5;
+  border-radius: 10px;
+}
+.craft input,
+.craft textarea,
+.craft select {
+  width: 100%;
+  font-size: 16px;
+  background: #fafcfb;
+  border: 1px solid var(--edge);
+  color: #163c35;
+  padding: 10px 12px;
+  letter-spacing: normal;
+  margin: 0;
+  font-weight: 400;
+}
+.craft textarea {
+  resize: vertical;
+  min-height: 112px;
+  line-height: 1.7;
+}
+.craft select {
+  width: auto;
+  padding: 5px 7px;
+  font-size: 14px;
+}
+.craft button {
+  font-weight: 600;
+  cursor: pointer;
+  background: white;
+  border: 1px solid var(--edge);
+  padding: 9px 14px;
+  font-size: 14px;
+  min-height: 34px;
+  color: #2e544c;
+  touch-action: manipulation;
+}
+.craft button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.craft button.cr-link {
+  padding: 3px 2px;
+  justify-self: start;
+  border: none;
+  background: transparent;
+  color: var(--deep);
+}
+.craft .cr-tabs,
+.craft .cr-formats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.craft .cr-tabs {
+  background: #f0f4f2;
+  padding: 5px;
+  border-radius: 14px;
+}
+.craft .cr-tabs button {
+  background: transparent;
+  border: none;
+}
+.craft .cr-tabs button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 2px 6px #14282412;
+  color: var(--deep);
+}
+.craft .cr-formats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.craft .cr-formats button {
+  border-radius: 24px;
+}
+.craft .cr-formats button[aria-pressed="true"],
+.craft .cr-ideas button[aria-pressed="true"] {
+  background: var(--light);
+  border-color: #95cbb9;
+  color: #005544;
+}
+.craft .cr-primary,
+.craft button.cr-primary {
+  color: white;
+  background: var(--deep);
+  border-color: var(--deep);
+}
+.craft button:focus-visible,
+.craft select:focus-visible,
+.craft input:focus,
+.craft textarea:focus,
+.craft summary:focus-visible {
+  outline: 2px solid #45a78b;
+  outline-offset: 2px;
+}
+.craft .cr-script small,
+.craft p,
+.craft .cr-shot small {
+  font-size: 13px;
+  color: #587069;
+  line-height: 1.55;
+  font-weight: 400;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.craft .cr-script {
+  font-weight: 650;
+}
+.craft .cr-script textarea,
+.craft .cr-structure input {
+  display: block;
+  margin-top: 5px;
+}
+.craft .cr-structure,
+.craft .cr-note {
+  background: #eff7f3;
+  padding: 14px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.craft .cr-structure {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+.craft .cr-structure label {
+  font-size: 13px;
+  color: #29574c;
+}
+.craft .cr-structure button {
+  justify-self: start;
+  grid-column: 1/-1;
+}
+.craft .cr-structure input::placeholder {
+  font-size: 13px;
+}
+.craft .cr-check:empty {
+  display: none;
+}
+.craft .cr-check {
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: #fcf6e9;
+}
+.craft .cr-check p,
+.craft .cr-warn {
+  color: #8d471a;
+}
+.craft .cr-check button {
+  margin-right: 12px;
+}
+.craft .cr-ideas {
+  border: 1px solid var(--edge);
+  padding: 12px 15px;
+  border-radius: 12px;
+}
+.craft .cr-ideas summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--deep);
+}
+.craft .cr-ideas button {
+  width: 100%;
+  text-align: left;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+.craft .cr-ideas p {
+  margin-top: 8px;
+}
+.craft .cr-board {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.craft .cr-shot {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 88px minmax(0, 1fr);
+  border-top: 1px solid #e2ebe6;
+  padding-top: 11px;
+  overflow-wrap: anywhere;
+}
+.craft .cr-shot b,
+.craft .cr-shot small {
+  display: block;
+}
+.craft .cr-shot b {
+  font-size: 13px;
+  color: var(--deep);
+}
+.craft .cr-shot small {
+  font-size: 12px;
+}
+.craft .cr-shot p {
+  margin-top: 3px;
+}
+.craft .cr-inline span {
+  font-size: 13px;
+  color: #0c6656;
+}
+#draft-root {
+  margin: 0 0 14px;
+}
+.guided-sample {
+  margin-top: 12px;
+  background: #fff;
+  border: 1px solid #dae6e0;
+  border-radius: 14px;
+  padding: 15px;
+}
+.guided-sample > summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: #096c58;
+  font-weight: 650;
+}
+.guided-sample > .panel {
+  margin-top: 12px;
+}
+@media (max-width: 860px) {
+  .craft .cr-structure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .craft .cr-tabs button,
+  .craft .cr-formats button {
+    padding: 8px 2px;
+    font-size: 13px;
+  }
+  .craft .cr-shot {
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+  .craft .cr-inline {
+    gap: 8px;
+  }
+  .craft .cr-structure {
+    padding: 12px;
+  }
+}
+@media (max-width: 500px) {
+  .craft {
+    gap: 12px;
+  }
+  .craft .cr-tabs button,
+  .craft .cr-formats button {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+  .craft .cr-tabs,
+  .craft .cr-formats {
+    gap: 4px;
+  }
+  .craft .cr-structure button {
+    width: 100%;
+  }
+  .craft .cr-inline label {
+    font-size: 12px;
+  }
+  .craft select {
+    font-size: 13px;
+  }
+  .craft .cr-script small {
+    display: block;
+  }
+  .craft h2 {
+    font-size: 17px;
+  }
+  .craft .cr-line {
+    gap: 6px;
+  }
+  .craft button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .craft .cr-ideas {
+    padding: 10px;
+  }
+  .craft .cr-ideas summary {
+    font-size: 13px;
+  }
+  .craft .cr-shot {
+    gap: 6px;
+  }
+  .craft .cr-shot small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  .craft .cr-formats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .craft .cr-tabs button {
+    font-size: 11px;
+  }
+  .craft .cr-inline {
+    gap: 4px;
+  }
+  .craft .cr-structure {
+    padding: 9px;
+  }
+  .craft .cr-shot {
+    display: block;
+  }
+  .craft .cr-shot b,
+  .craft .cr-shot small {
+    display: inline-block;
+    margin: 0 7px 4px 0;
+  }
+}
