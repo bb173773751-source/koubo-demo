@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
+<meta name="theme-color" content="#f4f6ef"><title>门店提案 · AI 爆款视频工厂</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./shop.css"><script defer src="./shop.js"></script>
+</head>
+<body><header><nav><a href="./" class="brand"><b>▶</b> AI 爆款视频工厂</a><a href="cases.html">样片库</a><a href="./">工作台 ↗</a></nav></header>
+<main>
+<section class="lead"><div><small>门店提案　 /　现场试拍</small><h1>先看这家店，怎么拍。</h1><p>选行业，填一句真细节。换三种讲法，再用店里的实拍试一遍。</p></div><button id="clear">清空换店</button></section>
+<div class="columns">
+<div class="left">
+<section class="card">
+<div class="bar"><h2>这次拍什么</h2><button class="text" id="demo">载入示例</button></div>
+<div id="types" class="pills" aria-label="行业"></div>
+<div class="bar hint"><span id="source">以下是虚构示例</span><button id="mine" class="text">换成我的店 →</button></div>
+<div id="fields">
+<label>店名<input id="store" maxlength="18" autocomplete="off"></label>
+<label>商圈 / 街道<input id="area" maxlength="12" autocomplete="off"></label>
+<label class="full" id="prod">主打产品或服务<input id="product" maxlength="14" autocomplete="off"></label>
+<label class="full">镜头能拍到的细节<input id="fact" maxlength="30" autocomplete="off"></label>
+</div>
+<p id="ask"></p><div class="bar"><a class="text" id="example" target="_blank" rel="noopener">看同行样片 ↗</a><a href="#plan" class="jump">看三版脚本 ↓</a></div>
+</section>
+<section class="card">
+<div class="bar"><h2>放进店里的实拍</h2><small>选填</small></div>
+<p>选本人同意的出镜画面、门头和实物。照片或视频均可，竖屏效果更好。</p>
+<div id="slots"></div>
+<div class="sound"><label>用自己读的整段台词试播<input id="recording" type="file" accept="audio/mp4,audio/x-m4a,audio/mpeg,audio/wav,audio/x-wav,audio/aac"></label>
+<div class="bar"><span id="audioState">选填 · 选一段 3 到 90 秒的录音</span><button class="text" id="removeAudio" hidden>移除</button></div>
+<p>只播放所选录音，按总时长分配镜头。切换讲法或改词后请重新选择录音。</p></div>
+<p id="privacy">素材只在当前页面预览。离开页面会清空，提案图只含文字。</p>
+</section>
+</div>
+<section class="card output" id="plan">
+<div class="bar"><small id="kicker"></small><span id="duration"></span></div>
+<h2 id="subject"></h2>
+<div class="modes" aria-label="选择讲法">
+<button aria-pressed="true">老板讲故事</button><button aria-pressed="false">顾客怎么选</button><button aria-pressed="false">到店看细节</button>
+</div>
+<div class="bar"><p>点台词可以修改</p><button class="text" id="restore">还原本稿</button></div>
+<div id="script"></div>
+<div id="review" role="status"></div>
+<details><summary>发布文案与话题</summary><p id="caption"></p><button class="text" id="copyPost">复制发布文案</button></details>
+<div class="actions"><button class="primary" id="play">▶　试播分镜</button><button id="copy">复制脚本</button><button id="save">保存提案图</button></div>
+<p class="note">按行业模板编排，未选录音时静音试播。仅预演分镜，不合成口型。无需登录或消耗点数。</p>
+</section>
+</div>
+<footer>核对店名、商品和承诺后再对外使用。样片与商户无代言关系。</footer>
+</main>
+<dialog id="screen" aria-label="分镜预演"><div class="screen">
+<div id="visual"></div><div class="scrim"></div>
+<div class="top"><span id="time"></span><button class="x" aria-label="关闭预演">×</button></div>
+<div class="bottom"><div id="subtitle"></div><div id="credit"></div><progress max="100" value="0" aria-label="试播进度"></progress>
+<div id="buttons"><button id="prev">上一镜</button><button id="pause">暂停</button><button id="next">下一镜</button></div></div>
+</div></dialog>
+<dialog id="paper" aria-labelledby="paperTitle"><div class="bar"><h2 id="paperTitle">提案图</h2><button class="x" aria-label="关闭提案">×</button></div>
+<p>长按图片保存，或点下方按钮。</p><img id="png" alt="门店拍摄提案"><a id="download" download="门店拍摄提案.png">保存图片</a></dialog>
+<dialog id="manual"><div class="bar"><b>长按选择并复制</b><button class="x" aria-label="关闭">×</button></div><textarea id="fallback" readonly aria-label="待复制的文字"></textarea></dialog>
+<div role="status" id="message"></div>
+</body></html>
