@@ -638,7 +638,7 @@
           <path d="M26 13.5 36 21l-10 7.5z" fill="#fff" /></svg
         >AI 爆款视频工厂
       </a><nav><button id="about">制作说明</button><button id="copy" type="button" class="badge">复制链接</button></nav>
-    </header><div class="return"><a href="./">返回工作台</a></div>
+    </header><div class="return"><a href="./">返回工作台</a><a data-field-v2 href="./cases.html" style="float:right;color:#006958;font-weight:700">看 4 条样片 →</a></div>
     <main>
       <section class="copy">
         <div class="hero">
@@ -672,13 +672,13 @@
         </section>
       </section>
       <div class="right">
-        <div class="stage">
+        <div class="stage" oncontextmenu="return false" ondragstart="return false">
           <video
             playsinline webkit-playsinline x5-playsinline
             preload="none"
             poster="poster.jpg"
             aria-label="趁热吃，36 秒 AI 合成样片，自带中文字幕"
-            src="film.mp4"
+            controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback oncontextmenu="return false" draggable="false"
           ></video>
           <img src="look.jpg" alt="街边人物的 AI 定妆照" />
           <div class="veil"></div>
@@ -693,8 +693,8 @@
       </div>
     </main>
     <footer>
-      <span>样片由 Muse 生成画面，结合本机配音与人工剪辑完成。此页播放预制内容。<br><a class="backup" href="./film.mp4">单独播放 36 秒视频</a></span
-      ><span>720 × 1280　 /　 24 FPS</span>
+      <span>样片由 Muse 生成画面，结合本机配音与人工剪辑完成。此页播放预制内容。<br><a class="backup" href="./cases.html">打开案例库</a></span
+      ><span>360 × 640　 /　 24 FPS</span>
     </footer>
     <dialog aria-labelledby="dialog-title">
       <h2 id="dialog-title">这条短片是怎么做的？</h2>
@@ -732,10 +732,11 @@
         if(e.name !== "AbortError")
           q("#error").textContent = "播放失败，请检查网络或换用系统浏览器打开。"
       }
-      function play(el) {
+      let loadingFilm;function loadPreviewFilm(v){if(v.src)return Promise.resolve();if(!loadingFilm)loadingFilm=import('./exhibit-36-6bfba1abdd.js').then(m=>{v.src=URL.createObjectURL(m.preview())}).finally(()=>loadingFilm=null);return loadingFilm}
+async function play(el) {
         q("#error").textContent = ""
         stopOthers(el)
-        el.play().catch(fail)
+        if(el===film){stage.classList.add('loading');try{await loadPreviewFilm(film)}catch(e){stage.classList.remove('loading');return fail(e)}if(stage.classList.contains('photo')||document.hidden)return}el.play().catch(fail)
       }
       function view(photo) {
         film.pause()
@@ -744,7 +745,7 @@
         q(".caption strong").textContent = photo ? "人物定妆照" : "趁热吃"
         q(".caption small").textContent = photo ? "点击播放成片" : "AI 合成样片　/　36 秒"
       }
-      film.addEventListener("error",()=>{stage.classList.remove("loading");notice("可点页底的「单独播放」试试")})
+      film.addEventListener("error",()=>{stage.classList.remove("loading");notice("可点页底的「打开案例库」试试")})
       function start() {
         if (!film.paused) {
           film.pause()

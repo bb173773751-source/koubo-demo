@@ -1,11 +1,14 @@
+let loadingFilm;function loadPreviewFilm(v){if(v.src)return Promise.resolve();if(!loadingFilm)loadingFilm=import('./exhibit-36-6bfba1abdd.js').then(m=>{v.src=URL.createObjectURL(m.preview())}).finally(()=>loadingFilm=null);return loadingFilm}
 // This static site has no account, API calls, job runner, editor or file picker.
 const find = (sel) => document.querySelector(sel)
 const all = (sel) => [...document.querySelectorAll(sel)]
 const video = find("#film")
+video.addEventListener('contextmenu',e=>e.preventDefault())
 const screens = new Map(all("[data-page]").map((el) => [el.dataset.page, el]))
 const menu = find("#mainNav")
 const menuButton = find(".mobileMenu")
 const main = find("main")
+find('#galleryTile').onclick=()=>location.assign('./cases.html')
 let tipTimer
 function notice(message) {
   find("#notice").textContent = message
@@ -34,6 +37,7 @@ function show() {
   find("#current").textContent = page.dataset.name
   document.title = page.dataset.name + " · AI 爆款视频工厂"
   window.scrollTo(0, 0)
+  if(page.dataset.page==='works')loadPreviewFilm(video).catch(()=>notice('样片加载失败，请刷新重试'))
   main.focus({ preventScroll: true })
 }
 function navigate(id) {
@@ -60,7 +64,7 @@ menuButton.addEventListener("click", () => expand(!menu.classList.contains("expa
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") expand(false)
 })
-document.addEventListener("click", (e) => {
+document.addEventListener("click", async (e) => {
   const b = e.target.closest("button")
   if (!b || b.disabled) return
   if (b.hasAttribute("data-go")) {
@@ -74,7 +78,7 @@ document.addEventListener("click", (e) => {
         .play()
         .catch(() => notice("点击播放器试听"))
     if (b.dataset.go === "works" && b.closest(".overview")) {
-      video.currentTime = 0
+      try{await loadPreviewFilm(video)}catch{return notice('样片加载失败，请刷新重试')} if(location.hash!=='#works')return;video.currentTime = 0
       video.play().catch(() => notice("请点播放器继续"))
     }
   }
@@ -82,10 +86,10 @@ document.addEventListener("click", (e) => {
   if (b.hasAttribute("data-change")) selectTab(b.closest("[data-deck]"), Number(b.dataset.change), true)
   if (b.hasAttribute("data-at")) {
     if (location.hash !== "#works") navigate("works")
-    video.currentTime = Number(b.dataset.at)
+    try{await loadPreviewFilm(video)}catch{return notice('样片加载失败，请刷新重试')} if(location.hash!=='#works')return;video.currentTime = Number(b.dataset.at)
     video.scrollIntoView({ block: "center" })
     video.play().catch((e) => {
-      if (e.name !== "AbortError") notice("请点播放器继续，或单独播放视频")
+      if (e.name !== "AbortError") notice("请点播放器继续，或从案例库播放")
     })
   }
 })
