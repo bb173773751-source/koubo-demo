@@ -34,7 +34,7 @@ function show() {
     else b.removeAttribute("aria-current")
   }
   find("#current").textContent = page.dataset.name
-  document.title = page.dataset.name + " · AI 爆款视频工厂"
+  document.title = page.dataset.name + " · 映己"
   window.scrollTo(0, 0)
   if(page.dataset.page==='works')loadPreviewFilm(video).catch(()=>notice('样片加载失败，请刷新重试'))
   main.focus({ preventScroll: true })

@@ -323,7 +323,7 @@ $('#save').onclick=()=>{
  const width=1080,ink='#14362f',green='#006a55',mute='#506a60'
  const lines=[];let y=74
  function text(str,size,weight=500,color=ink){
-  const font=weight+' '+size+'px "Microsoft YaHei", "PingFang SC",sans-serif'
+  const font=weight+' '+size+'px "Yingji", "Microsoft YaHei", "PingFang SC",sans-serif'
   ctx.font=font
   for(const paragraph of str.split('\n')){
    let buffer=''
@@ -341,7 +341,7 @@ $('#save').onclick=()=>{
  })
  text('发布文案',31,670,green);y+=8;text(post(rows),32);y+=25
  text(warnings(rows).join(' ')||'核对门店信息、实物与出镜授权后再发布。',26,500,mute)
- y+=30;text('AI 爆款视频工厂   /   门店提案',25,650,green)
+ y+=30;text('映己   /   门店提案',25,650,green)
  canvas.width=width;canvas.height=y+54;ctx.fillStyle='#f7f8f1';ctx.fillRect(0,0,width,y+54)
  ctx.textBaseline='top'
  for(const line of lines){

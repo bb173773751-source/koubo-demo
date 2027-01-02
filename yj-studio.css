@@ -1,0 +1,173 @@
+/* 映己 · 受邀版与公开页共用的界面 */
+:root{--ink:#162220;--muted:#5b6865;--teal:#124a42;--line:#dedfd9;--soft:#eef1eb;--surface:#f6f6f2;--accent:#d7b287}
+body{background:var(--surface);color:var(--ink)}
+html body :is(input,select,textarea):focus{border-color:#235e52;box-shadow:0 0 0 3px #3160521a}
+html body :is(a,button,summary):focus-visible{outline:3px solid #bd9357;outline-offset:3px}
+.yj-word{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;line-height:1.2}
+.yj-word b{font-size:22px;letter-spacing:.08em;font-weight:675;line-height:1.3}
+.yj-word>span{font-size:11px;letter-spacing:.2em;font-weight:625}
+.yj-word>svg{color:#dfb981;flex:none;width:33px;height:33px}
+.yj-auth{background:#faf9f6;color:#172220;min-height:100svh;display:grid;grid-template-columns:54fr 46fr;align-items:stretch}
+.yj-still{background:linear-gradient(150deg,#05130ebe,transparent 45%),linear-gradient(0deg,#071712b0,transparent 50%),url("./still-ferry.webp") 85% center / cover;color:#fffdf5;display:flex;flex-direction:column;justify-content:space-between;min-height:100%;padding:clamp(38px,5vw,94px);gap:34px}
+.yj-still .yj-word>svg{width:39px;height:38px}
+.yj-still .yj-word b{font-size:26px}
+.yj-still .yj-word>span{font-size:13px}
+.yj-slate,.yj-kicker{display:flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.18em;gap:12px;color:#efce9f}
+.yj-slate i,.yj-kicker:before{content:"";width:29px;height:1px;background:currentColor}
+.yj-shot p{color:inherit;font-weight:575;letter-spacing:.045em;line-height:1.4;font-size:clamp(28px,3.3vw,64px);margin:16px 0 0}
+.yj-paper{display:grid;align-content:center;justify-items:center;padding:54px 8%}
+.yj-access{width:100%;max-width:386px;display:flex;flex-direction:column}
+.yj-kicker{letter-spacing:.13em;color:#775b34;font-size:13px;margin-bottom:11px}
+.yj-access h1{color:#112321;font-size:36px;font-weight:680;letter-spacing:.015em;line-height:1.32;margin:0 0 8px}
+.yj-desc{font-size:14px;color:#596864;line-height:1.75;margin:0 0 28px}
+.yj-field{display:grid;gap:5px;grid-template-columns:minmax(0,1fr);margin-bottom:17px}
+.yj-field label{color:#23322f;line-height:30px;font-size:14px;font-weight:575}
+.yj-field>div{display:flex;align-items:center;justify-content:space-between;position:relative}
+.yj-field button{color:#12564b;font-weight:530;font-size:13px;line-height:30px}
+.yj-field button:disabled{color:#657671}
+.yj-field input{width:100%;background:#fff;border:1px solid #d5dad3;border-radius:10px;height:51px;padding:0 15px;font-size:16px;line-height:1.4;margin:0;transition:border .15s,box-shadow .15s}
+.yj-field input::placeholder{font-size:14px;color:#727b77}
+.yj-pass input{padding-right:52px}
+.yj-pass button{display:grid;place-items:center;width:48px;height:46px;position:absolute;right:3px;color:#536862}
+.yj-pass svg{width:19px;height:19px;stroke-width:1.65}
+.yj-access [role=alert],.yj-access [role=status]{color:#99352b;background:#fcf0e8;border-radius:8px;line-height:1.7;padding:10px 14px;font-size:13px;margin:0 0 12px}
+.yj-access [role=status]{color:#235649;background:#e7f1eb}
+.yj-enter,.yj-alternate{display:flex;align-items:center;justify-content:center}
+.yj-enter{background:#153e36;color:#fffdfa;font-size:16px;font-weight:575;gap:12px;min-height:51px;border-radius:10px;margin-top:9px}
+.yj-enter:hover{background:#0c322b;color:white}
+.yj-enter:disabled{opacity:.7}
+.yj-alternate{margin:9px 0 1px;min-height:44px;color:#5b6764;font-size:14px}
+.yj-alternate strong{color:#0e5547;font-weight:600}
+.yj-access footer{margin-top:22px;border-top:1px solid #dfe1db;display:flex;gap:0 24px;flex-wrap:wrap;padding-top:10px}
+.yj-access footer a{color:#334b44;font-weight:525;display:flex;gap:3px;font-size:13px;min-height:44px;align-items:center;text-decoration:none}
+.yj-access footer small{color:#63706a;line-height:1.7;font-size:12px}
+.yj-access button:not(.yj-enter):hover,.yj-access footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.yj-auth .showcase-link{margin-top:18px}
+@media(max-width:930px){.yj-auth{grid-template-columns:46fr 54fr}.yj-paper{padding:40px 8%}.yj-shot p{font-size:25px}}
+@media(max-width:740px){
+ .yj-auth{display:flex;flex-direction:column}
+ .yj-still{min-height:0;height:clamp(155px,27svh,270px);padding:23px 6.4%;background-position:78% 42%}
+ .yj-paper{padding:27px 6.4% max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+ .yj-access{max-width:450px}
+ .yj-still .yj-word b{font-size:21px}.yj-still .yj-word>svg{width:29px;height:29px}.yj-still .yj-word>span{font-size:10px}
+ .yj-shot p,.yj-kicker{display:none}.yj-slate{font-size:9px}
+ .yj-access h1{font-size:28px;margin-bottom:5px}.yj-desc{margin-bottom:18px}.yj-field{margin-bottom:12px}
+ .yj-field input,.yj-enter{height:48px;min-height:48px}.yj-access footer{margin-top:10px}
+}
+@media(max-height:720px) and (max-width:740px){.yj-still{height:20svh;min-height:100px}.yj-paper{padding-top:20px}.yj-desc{margin-bottom:12px}.yj-access footer{margin-top:4px}.yj-shot{display:none}}
+@media(min-width:741px) and (max-height:700px){.yj-paper{padding-block:26px}.yj-desc{margin-bottom:16px}.yj-access footer{margin-top:12px}}
+/* 工作台 */
+html body .shell{background:#f6f6f2;color:#162622}
+.yj-studio aside{background:#11231f;color:#fffdf8;border:0;padding:36px 20px 26px;gap:52px}
+.yj-studio .brand{padding:0 10px;color:#fffdf8}
+.yj-studio aside nav{gap:7px}
+.yj-studio aside nav button{color:#c2cec9;min-height:46px;border-radius:9px;font-weight:475;transition:color .15s,background .15s}
+.yj-studio aside nav button svg{stroke-width:1.65}
+.yj-studio aside nav button:hover,.yj-studio aside .balance:hover{background:#ffffff10;color:#fff}
+.yj-studio aside nav button.selected{background:#31463e;color:#ffe6be;font-weight:600}
+.yj-studio .sidebottom .balance{color:#e6ebe5;border:1px solid #ffffff29}
+.yj-studio .sidebottom .balance b{color:#f0cb93}
+.yj-studio .profile{border-color:#ffffff26;color:#f6f6f0}
+.yj-studio .profile small{color:#beccc7}
+.yj-studio .profile .avatar{background:#ece3d5;color:#153a32}
+.yj-studio .profile button{color:#dee5df;padding:8px}
+.yj-studio .yj-wallet{display:none}
+.yj-studio .workspace>header{height:70px;background:transparent;border-color:#e3e3da}
+.yj-studio .workspace>header>b{font-size:17px;font-weight:620;letter-spacing:.03em}
+.yj-studio header .pill{background:#eee9df;color:#6e5737}
+.yj-studio header .signal{color:#53675e}
+.yj-studio header .ready:before{background:#2e745e}
+.yj-studio .content{margin-top:28px;gap:23px}
+html body .shell .content .hero{padding:3.8% 4.6%;background-position:71% 50%;border-radius:16px;min-height:clamp(278px,23vw,370px);color:#fffaf0}
+html body .shell .content .hero h1{color:inherit;letter-spacing:.025em;font-size:clamp(30px,3.1vw,48px);font-weight:650;line-height:1.4}
+html body .content .hero .btn{align-items:center;justify-content:center;min-height:44px;padding:10px 19px;border-radius:9px}
+html body .content .hero .btn.primary{background:#f7e3c4;color:#182c25}
+html body .content .hero .btn.primary:hover{background:#fff3e1}
+html body .content .hero .btn.outlineBtn{background:#111c1766;color:#fff;border-color:#d0d2c89c}
+html body .content .hero .btn.outlineBtn:hover{background:#253c35}
+html body .shell .content .fieldbar[data-field-v2]{gap:28px;margin:0;padding:0;border:0}
+html body .fieldbar[data-field-v2] a{gap:9px;font-size:16px;font-weight:605;color:#21352e;min-height:36px}
+html body .fieldbar[data-field-v2] a span{font-style:normal;font-size:12px;color:#796041;font-weight:525}
+html body .fieldbar[data-field-v2] a:hover{color:#956123}
+.yj-studio .content .curated{margin-top:-9px;align-items:stretch;gap:clamp(16px,2vw,30px)}
+.yj-films a{border-radius:12px;box-shadow:0 4px 12px #2b251809}
+.yj-films a:before{background:linear-gradient(180deg,#0616117d,transparent 26%,transparent 40%,#081613ed)}
+.yj-films a strong{letter-spacing:.025em;font-weight:610}
+.yj-list{display:flex;flex-direction:column;justify-content:center}
+.yj-list em{font-size:14px;font-weight:575;font-style:normal;color:#7a5934}
+.yj-list>a{flex:1;max-height:100px;padding-block:12px}
+.yj-list h2{font-size:18px}
+.yj-list a{color:#255349}
+.yj-list a small{color:#52635c}
+.yj-list a>span{font-weight:575}
+.yj-list a:hover strong{text-decoration:underline;text-underline-offset:4px}
+html body .shell .panel,html body .shell .stats button{border-color:#e4e5de;border-radius:14px;box-shadow:0 2px 6px #202d2604}
+html body .shell .stats button strong{font-size:22px;font-weight:600}
+html body .shell h1:not(.hero h1){font-size:26px;letter-spacing:0}
+html body .shell h2{font-size:18px;font-weight:635;letter-spacing:.01em}
+.yj-studio .panel p{line-height:1.75}
+html body .shell button.btn:not(.hero .btn){border-radius:9px;min-height:42px;font-weight:550;box-shadow:none}
+html body .shell .btn.primary:not(.hero .btn){background:#16483d;color:white}
+html body .shell .btn.primary:not(.hero .btn):hover{background:#10362f}
+html body .shell .btn.outlineBtn:not(.hero .btn){border-color:#cdd4ca;color:#224138}
+html body .shell .pill:not(header .pill){background:#edf1ea;color:#305248}
+.yj-studio .panel.examplePanel{background:#eeefe9}
+.yj-studio .content :is(input,select,textarea){border-color:#d8ded7;border-radius:9px}
+@media(min-width:801px) and (max-width:1100px){.yj-studio aside{padding-inline:12px}.yj-word b{font-size:20px}.yj-word>span{font-size:10px}}
+@media(max-width:800px){
+ .yj-studio aside{display:flex;flex-direction:row;align-items:center;justify-content:space-between;height:62px;padding:0 4.3%;gap:0;background:#f6f6f2;color:#172a24;position:static}
+ .yj-studio .brand{color:#172a24;padding:0}.yj-studio .yj-word{gap:6px}.yj-studio .yj-word svg{width:25px;height:26px;color:#16473d}.yj-studio .yj-word b{font-size:19px}.yj-studio .yj-word>span{font-size:9px}
+ .yj-studio .yj-wallet{display:flex;align-items:center;gap:6px;color:#344d43;min-height:44px;font-size:12px}.yj-wallet b{font-size:14px}
+ .yj-studio aside nav{position:fixed;z-index:25;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:100%;background:#fffffefa;border-top:1px solid #dedfd9;padding:4px 2px max(5px,env(safe-area-inset-bottom));box-shadow:0 -4px 24px #212a2106;overflow:visible}
+ .yj-studio:not(.yj-web) aside nav:has(button:nth-child(7)){grid-template-columns:repeat(7,minmax(0,1fr))}
+ .yj-studio aside nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:clamp(10px,2.75vw,12px);padding:5px 0;border-radius:0;min-height:52px;line-height:1.4;color:#56655d}
+ .yj-studio aside nav button svg{height:19px;width:19px}
+ .yj-studio aside nav button.selected,.yj-studio aside nav button:hover{background:transparent;color:#0c4739}
+ .yj-studio aside nav button.selected:before{content:"";width:22px;height:2px;position:absolute;top:-4px;background:#174c40}
+ .yj-studio .content{margin-top:14px;gap:18px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .yj-studio .workspace>header{height:34px;line-height:1.3;padding-bottom:11px;border:0}
+ .yj-studio .workspace>header>b{font-size:14px}.yj-studio .workspace>header .pill{font-size:11px;padding:5px 7px}
+ .yj-studio .workspace>header .signal{font-size:11px;gap:5px}
+ .yj-studio .workspace>header .actions{gap:8px}
+ .yj-studio .workspace{min-width:0}
+ html body .shell .content .hero{min-height:244px;padding:24px 21px;align-items:flex-end;border-radius:13px;background-position:78% 45%}
+ html body .shell .content .hero h1{font-size:clamp(25px,6.6vw,34px);margin:8px 0 3px}
+ html body .shell .content .hero p{font-size:13px;margin-bottom:17px;color:#efeee8}
+ html body .shell .content .hero small{font-size:9px;letter-spacing:.13em}
+ html body .shell .content .hero .btn{min-height:41px;padding:9px 15px;font-size:13px}
+ html body .shell .content .fieldbar[data-field-v2]{gap:12px 23px;justify-content:start;margin:1px 0 0}
+ html body .fieldbar[data-field-v2] a{gap:6px;font-size:15px}
+ html body .shell .fieldbar[data-field-v2] a:last-child{margin-left:0}
+ .yj-studio .content .curated{gap:21px}.yj-list{padding:0}.yj-list>a{padding:12px 0}
+ .yj-list .row{margin-bottom:10px}
+ .yj-list strong{line-height:1.58}
+ html body .shell h2{font-size:17px}
+ html body .shell .stats button strong{font-size:19px}
+ html body .shell h1:not(.hero h1){font-size:23px}
+ .yj-studio input,.yj-studio textarea,.yj-studio select{font-size:16px}
+ .yj-studio .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+ html:has(.yj-studio){scroll-padding-block-end:95px}
+}
+@media(max-width:365px){
+ .yj-studio .yj-word>span{display:none}
+ .yj-studio .workspace>header .actions{gap:5px}
+ .yj-studio .workspace>header .signal{font-size:10px}
+ .yj-studio .content .yj-films a strong{font-size:13px}
+ html body .shell .content .hero{padding:18px 15px;min-height:226px}
+ html body .shell .content .hero .btn{padding:9px 12px}
+}
+@media(max-width:800px){
+ .yj-studio .workspace:has(.content h1:not(.hero h1))>header{display:none}
+ .yj-studio .workspace:has(.content h1:not(.hero h1)) .content{margin-top:6px}
+ .yj-studio .workspace:has(.content h1:not(.hero h1)) .content>.row:first-child h1{font-size:22px}
+ .yj-studio .yj-field button{min-height:36px}
+}
+.yj-studio .content .yj-list .row a,.yj-studio .content .fieldbar a{min-height:36px;display:inline-flex;align-items:center}
+.yj-studio .content .fieldbar a[href*="ideas"]{margin-left:0!important}
+.yj-studio .content .curated .row{align-items:center}
+html body .yj-auth .yj-pass button{z-index:1}
+html body:not(:has(.yj-auth)) .yj-word svg{color:#a27841}
+html body .yj-studio aside .brand .yj-word svg{color:#ecce9c}
+@media(max-width:800px){html body .yj-studio aside .brand .yj-word svg{color:#16473d}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+

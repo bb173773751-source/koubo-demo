@@ -1,22 +1,30 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.lhr.life; form-action https://*.lhr.life; base-uri 'none'">
-<title>AI 爆款视频工厂 · 网页工作台</title><link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.lhr.life; form-action https://*.lhr.life; base-uri 'none'">
+<title>映己 · 创作工作台</title><link rel="icon" href="data:,">
+<link rel="preload" href="./yj-title.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./yj-type.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f8f6;color:#183e37;display:grid;place-items:center;min-height:100svh;padding:22px;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
-main{width:min(450px,100%);border-radius:25px;background:white;border:1px solid #dee9e3;overflow:hidden;box-shadow:0 18px 70px #114a3d0d}
-.art{height:190px;background:url(./scene.svg) center/contain no-repeat,linear-gradient(125deg,#dbf8e6,#a5ddd2)}
-.detail{padding:26px 28px 30px}small{color:#117764;font-weight:660;letter-spacing:1px}h1{font-size:25px;margin:8px 0}p{font-size:15px;margin:0 0 18px;color:#516961}
-a{color:#006b5e;font-weight:600;text-underline-offset:4px;font-size:14px}button{background:#006c5b;color:white;font:inherit;font-weight:600;border:0;border-radius:11px;padding:12px;width:100%;cursor:pointer;margin-bottom:18px}
-.bar{height:4px;background:#eff6f4;border-radius:3px;overflow:hidden;margin-bottom:24px}.bar:after{content:"";width:45%;height:100%;background:#1c9f83;animation:waiting 1.4s ease-in-out alternate infinite;display:block}
-@keyframes waiting{to{transform:translateX(125%)}}footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+*{box-sizing:border-box}body{margin:0;font:15px/1.75 sans-serif;background:#101917;color:#fffaf2}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;padding:clamp(26px,6vw,92px) 8vw max(28px,5vh);overflow:hidden}
+main:before{z-index:-1;content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061312ca,transparent 69%),linear-gradient(0deg,#081612a1,transparent 50%),url("./still-ferry.webp") 75% center/cover no-repeat}
+.yj-word{display:flex;align-items:center;gap:9px}.yj-word b{font-size:23px;letter-spacing:.1em}.yj-word span{font-size:12px;font-weight:600;letter-spacing:.23em}.yj-word svg{color:#ebc997}
+.detail{width:min(470px,100%);margin:auto 0;padding:48px 0}
+small{letter-spacing:.23em;font-weight:550;color:#edd2aa;font-size:11px;display:flex;gap:12px;align-items:center}
+small:before{content:"";background:currentColor;width:26px;height:1px}
+h1{font-size:clamp(30px,3.3vw,46px);font-weight:600;line-height:1.38;margin:16px 0 10px;letter-spacing:.01em}p{color:#e3e6e3;margin:0 0 32px}
+.bar{height:2px;background:#ffffff42;overflow:hidden}.bar:after{content:"";display:block;background:#efc38c;width:42%;height:100%;animation:move 1.8s ease-in-out infinite}
+@keyframes move{from{transform:translateX(-100%)}to{transform:translateX(242%)}}
+a{color:#fff7e8;display:inline-flex;align-items:center;text-decoration:none;min-height:44px;font-size:14px}
+footer{display:flex;align-items:center;gap:30px}footer a:hover{text-decoration:underline}button{border:none;background:#f8e9d4;padding:12px 22px;color:#11201d;border-radius:8px;font:inherit;cursor:pointer}
+@media(max-width:680px){main{padding:28px 7vw max(18px,env(safe-area-inset-bottom))}main:before{background:linear-gradient(180deg,#07161257,transparent 23%,#0a1918aa 53%,#081311 77%),url("./still-ferry.webp") 85% 0/auto 66% no-repeat}.detail{margin:auto 0 0;padding:40px 0 9svh}footer{justify-content:space-between}small{font-size:10px}p{font-size:14px}h1{font-size:clamp(26px,7.5vw,34px)}}
+@media(prefers-reduced-motion:reduce){.bar:after{animation:none}}
 </style></head>
-<body><main><div class="art"></div><div class="detail"><small>AI 爆款视频工厂　/　网页版</small>
-<h1 id="title">正在连接工作台</h1><p id="hint" role="status">验证邀请后自动进入，手机和电脑都能用。</p>
-<div id="line" class="bar"></div><button hidden id="again">重新连接</button>
-<footer><a href="download.html#guide">使用教程</a><a href="./">先看演示 ↗</a></footer>
-<noscript>请使用支持 JavaScript 的浏览器打开邀请链接。</noscript></div></main>
+<body><main><span class="yj-word"><svg viewBox="0 0 40 36" width="36" height="33" fill="none" aria-hidden="true"><path d="M3 8.3 16 2v25L3 33.3zm17-5.7L37 12l-9 5-8-4.4zm0 15L28 22l9-5v10L20 36z" fill="currentColor"/></svg><b>映己</b><span>YINGJI</span></span><div class="detail"><small>YINGJI STUDIO</small>
+<h1 id="title">正在连接工作台</h1><p id="hint" role="status">正在验证邀请，稍后自动进入。</p>
+<div id="line" class="bar"></div><button hidden id="again">重新连接</button></div>
+<footer><a href="download.html#guide">使用教程 ↗</a><a href="./">先看演示 ↗</a></footer>
+<noscript>请使用支持 JavaScript 的浏览器打开邀请链接。</noscript></main>
 <script>
 const titleEl=document.getElementById('title'),note=document.getElementById('hint'),line=document.getElementById('line'),again=document.getElementById('again')
 const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
@@ -54,4 +62,3 @@ async function connect(){
 again.onclick=()=>location.reload()
 connect()
 </script></body></html>
-
