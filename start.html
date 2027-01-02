@@ -38,7 +38,7 @@ async function read(url){
     return await r.json()
   }finally{clearTimeout(timer)}
 }
-async function connect(){
+async function connect(attempt=0){
  const code=location.hash.slice(1)
  if(!/^[a-f0-9]{48}$/.test(code))return message('需要完整的邀请链接','请向邀请人索取网页版链接，包括 # 后面的内容。你也可以先浏览公开演示。',false)
  if(!window.crypto?.subtle)return message('请换用系统浏览器','请复制完整链接，用 Safari、Edge 或 Chrome 打开。',false)
@@ -57,7 +57,16 @@ async function connect(){
      const field=document.createElement('input');field.type='hidden';field.name=name;field.value=value;form.appendChild(field)
    }
    document.body.appendChild(form);note.textContent='连接成功，正在进入…';form.submit()
- }catch{message('暂时连不上工作台','电脑可能休眠或正在重连。请稍后重试，也可以把完整邀请链接复制到系统浏览器打开。')}
+ }catch{
+   // A new tunnel may be online while the hosted address is still propagating.
+   // Only retry discovery; credentials, uploads and orders are never replayed.
+   if(attempt<3){
+     titleEl.textContent='正在重新连接'
+     note.textContent='正在更新工作台地址，稍后自动重试。'
+     again.hidden=false
+     setTimeout(()=>connect(attempt+1),[2500,5500,10000][attempt])
+   }else message('暂时连不上工作台','请检查网络并稍后重试，也可以用系统浏览器打开完整邀请链接。')
+ }
 }
 again.onclick=()=>location.reload()
 connect()
