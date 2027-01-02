@@ -8,7 +8,6 @@ const screens = new Map(all("[data-page]").map((el) => [el.dataset.page, el]))
 const menu = find("#mainNav")
 const menuButton = find(".mobileMenu")
 const main = find("main")
-find('#galleryTile').onclick=()=>location.assign('./cases.html')
 let tipTimer
 function notice(message) {
   find("#notice").textContent = message
