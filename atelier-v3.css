@@ -1,0 +1,75 @@
+@font-face{font-family:"Studio Song";src:url("./studio-serif.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+:root{
+ --display:"Studio Song","Songti SC","STSong","SimSun",serif;
+ --ui:"Inter","Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+ --ink:#1a2826;--muted:#60706b;--teal:#125546;--line:#e4e3dc;--surface:#f8f8f5;--soft:#e9f0eb;
+}
+body .login .poster{position:relative;isolation:isolate;color:#fff9eb;background:linear-gradient(180deg,#091812c9,transparent 46%,#0b1c19d4),url("./still-ferry.webp") 82% center /cover;border-radius:16px}
+.login .poster h1{font:600 clamp(32px,3.3vw,58px)/1.44 var(--display);letter-spacing:.05em}
+.login .poster .posterArt{background:none}
+.login .poster small,.login .poster .posterFoot,.login .poster p{color:#f3ead8}
+.login .poster .posterFoot i{background:#f1d6a7}
+body .login .trialArt{background:url("./still-ferry.webp") 70% center /cover}
+html body{font-family:var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body .brand{font-weight:650;letter-spacing:.015em}
+.shell .mark{background:#143e36;border-radius:9px}
+body .shell .stats button span{color:#295648;background:#eef2ea}
+body .shell .stats button strong{font-family:Georgia,serif;font-weight:400;font-size:25px}
+body .shell .stats button,body .shell .panel{border-radius:12px;box-shadow:none}
+.shell aside nav button.selected{background:#e7eee9;color:#143f34}
+.shell aside .balance,.shell aside nav button,.shell .btn{border-radius:8px}
+.shell .content h1,.shell .content h2{letter-spacing:.01em}
+body .shell .hero,.content .hero{
+ background-color:#0c201e;
+ background-image:linear-gradient(90deg,rgba(4,18,17,.42),rgba(7,16,15,.12) 58%,transparent 76%),url("./still-ferry.webp");
+ background-size:cover;background-position:center 48%;position:relative;isolation:isolate;overflow:hidden;
+ min-height:clamp(286px,25vw,370px);border-radius:15px;padding:38px 5%;color:#fffdf5
+}
+.shell .content .hero>div,.content .hero>div{max-width:64%;position:relative;z-index:1}
+.shell .content .hero small,.content .hero small{display:flex;align-items:center;gap:12px;letter-spacing:.23em;color:#e4cfaa;font:550 11px/1.4 var(--ui);letter-spacing:.24em}
+.shell .hero small:before,.content .hero small:before{content:"";width:35px;height:1px;background:currentColor}
+.shell .content .hero h1,.content .hero h1{font:600 clamp(36px,3.5vw,56px)/1.36 var(--display);letter-spacing:.046em;margin:13px 0 10px;color:#fffaf0;text-shadow:0 1px 9px #0002}
+.shell .content .hero p,.content .hero p{font-size:15px;line-height:1.8;color:#e3e8e4;letter-spacing:.02em;max-width:30em;margin:0 0 25px}
+.shell .hero .actions,.content .hero .actions{gap:10px}
+.shell .hero .btn,.content .hero .btn{background:#07262152;backdrop-filter:blur(6px);color:#fffaf1;border:1px solid #fffcf28a;box-shadow:none;padding:11px 20px;font-weight:550;font-size:14px;border-radius:7px}
+.shell .hero .btn.primary,.content .hero .btn.primary{background:#f7edda;color:#152f28;border-color:transparent}
+.shell .hero .btn:hover,.content .hero .btn:hover{color:#152f28;background:white}
+.shell .heroPlay,.content .heroPlay{border-radius:0;right:0;top:0;bottom:0;height:auto;width:36%;color:white;background:none}
+.shell .heroPlay:after,.content .heroPlay:after{content:"▶   播放样片";position:absolute;font-size:12px;letter-spacing:.1em;bottom:21px;right:25px;border-bottom:1px solid #ffffff80;padding-bottom:3px;color:#fffefa;text-shadow:0 1px 8px #182622}
+.shell .heroPlay:hover:after{border-color:white}
+body .content .fieldbar,.screen .fieldbar,body .fieldbar[data-field-v2]{display:flex;align-items:center;gap:clamp(13px,2.15vw,42px);justify-content:start;border:0;border-bottom:1px solid #dfdfd7;padding:20px 2px;margin:-4px 0 17px;background:transparent;border-radius:0;font:14px/1.45 var(--ui)}
+body .fieldbar[data-field-v2] a,body .fieldbar[data-field-v2] a:last-child,.shell .fieldbar a.showcase-link{display:inline-flex;gap:7px;align-items:center;font-weight:550;letter-spacing:.025em;color:#233f39;background:none;padding:0;border-radius:0;text-decoration:none}
+body .fieldbar[data-field-v2] a:last-child{margin-left:auto;color:#125948}
+body .fieldbar[data-field-v2] a:hover{color:#9e602c}
+body .fieldbar[data-field-v2] span{color:#906e41;font:italic 17px/1 Georgia,serif;letter-spacing:.02em}
+.shell .content>.fieldbar[data-field-v2]{margin:-13px 0 0;padding-bottom:12px;padding-top:9px;flex-wrap:wrap}
+.shell .fieldbar .showcase-link:last-child{margin-left:0}
+@media(max-width:1080px){
+ body .shell .hero,.content .hero{background-position:62% 50%}
+ .shell .content .hero p,.content .hero p{font-size:14px;max-width:24em}
+ .shell .content .hero h1,.content .hero h1{font-size:34px}
+}
+@media(max-width:680px){
+ body .shell .hero,.content .hero{min-height:260px;border-radius:12px;align-items:flex-end;padding:24px 19px;
+ background-position:78% 46%;background-image:linear-gradient(0deg,#071d1aeb,transparent 66%),linear-gradient(90deg,#071914bc,transparent 75%),url("./still-ferry.webp")}
+ .shell .content .hero>div,.content .hero>div{max-width:100%}
+ .shell .content .hero small,.content .hero small{font-size:9px;letter-spacing:.2em;gap:7px}
+ .content .hero small:before,.shell .hero small:before{width:19px}
+ .shell .content .hero h1,.content .hero h1{font-size:clamp(25px,7vw,34px);line-height:1.4;letter-spacing:.025em;margin:8px 0 9px}
+ .shell .content .hero p,.content .hero p{font-size:12px;line-height:1.7;max-width:19em;margin:0 0 15px}
+ .shell .hero .btn,.content .hero .btn{padding:9px 13px;font-size:13px}
+ body .fieldbar[data-field-v2]{gap:10px;justify-content:space-between;font-size:13px;margin:0 0 2px;padding:14px 0 15px}
+ body .fieldbar[data-field-v2] a{gap:4px;letter-spacing:0}
+ body .fieldbar[data-field-v2] a:last-child{margin-left:0}
+ body .fieldbar[data-field-v2] span{font-size:14px}
+ .shell .heroPlay,.content .heroPlay{top:5%;height:48%;width:22%}
+ .shell .heroPlay:after,.content .heroPlay:after{display:none}
+ .shell .stats button strong{font-size:21px}
+}
+@media(max-width:370px){body .fieldbar[data-field-v2]{font-size:12px;gap:5px}body .fieldbar[data-field-v2] a{gap:2px}body .fieldbar[data-field-v2] span{font-size:12px}.shell .fieldbar .showcase-link{font-size:12px}}
+@media(max-width:370px){
+ body .shell .hero,.content .hero{background-position:82% center}
+ .shell .stats button{font-size:12px;gap:3px;white-space:nowrap}
+ .shell .stats button span{width:23px;height:23px}
+}
+
