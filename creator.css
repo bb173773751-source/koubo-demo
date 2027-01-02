@@ -1,3 +1,30 @@
+.craft .take-sheet {
+  border: 1px solid #c7e0d7;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f1f8f4;
+}
+.craft .take-sheet > summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--deep);
+}
+.craft .take-sheet > summary span {
+  font-weight: 500;
+  margin-left: 8px;
+  font-size: 13px;
+}
+.craft .take-sheet-body, .craft .take-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.craft .take-sheet-body { margin-top: 14px; }
+.craft .take-sheet textarea { min-height: 80px; margin-top: 6px; }
+.craft .take-card { background: white; padding: 12px; border-radius: 10px; }
+.craft .take-card summary { color: var(--deep); font-size: 13px; cursor: pointer; }
+.craft .take-note { white-space: pre-line; font-size: 13px; line-height: 1.8; padding-top: 7px; }
 .craft {
   --ink: #163c35;
   --deep: #066b59;
@@ -61,6 +88,10 @@
   resize: vertical;
   min-height: 112px;
   line-height: 1.7;
+}
+.craft textarea[aria-label="分享内容"] {
+  min-height: 76px;
+  overflow-wrap: anywhere;
 }
 .craft select {
   width: auto;
